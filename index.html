@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damilola Najeem · Lead QA Engineer</title>
+<meta name="description" content="Lead QA Engineer: test strategy, Playwright, Selenium, Cypress and API automation with CI/CD quality gates. Remote, Lagos (WAT).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1110;--panel:#141a18;--line:#26302c;--text:#e8efe9;--muted:#9fb0a7;--pass:#4ade80;--fail:#f87171;--warn:#fbbf24;--accent:#4ade80;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,17,16,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav .brand{font-family:var(--mono);font-weight:600;font-size:14px;text-decoration:none}
+nav .brand span{color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:14px}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--text)}
+header{padding:96px 0 64px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:16px 0 20px;max-width:900px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:680px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:14px;padding:12px 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;transition:.15s}
+.btn.primary{background:var(--accent);color:#0d1110;border-color:var(--accent);font-weight:600}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.run{margin-top:56px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:13px;overflow:hidden}
+.run .bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.run .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.run pre{padding:18px 20px;white-space:pre;overflow-x:auto;color:var(--muted)}
+.run .ok{color:var(--pass)}.run .x{color:var(--warn)}.run b{color:var(--text);font-weight:500}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:34px;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--bg);padding:24px}
+.stat strong{display:block;font-size:40px;letter-spacing:-.03em;font-weight:700}
+.stat span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:.15s}
+.card:hover{border-color:#3b4a43}
+.card .tag{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.card h3{font-size:22px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.meta{display:flex;gap:18px;font-family:var(--mono);font-size:13px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.meta .p{color:var(--pass)}.meta .d{color:var(--warn)}
+.links{display:flex;gap:16px;font-family:var(--mono);font-size:13px}
+.links a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+td code{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.sev{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:5px;background:#2a2412;color:var(--warn)}
+.docs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;font-size:14px;transition:.15s}
+.doc:hover{border-color:var(--accent)}
+.doc b{display:block;font-family:var(--mono);color:var(--accent);font-size:12px;margin-bottom:6px;font-weight:500}
+.pipe{font-family:var(--mono);font-size:13px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stage{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel)}
+.stage b{color:var(--text);display:block;margin-bottom:8px}
+.stage div{color:var(--muted);line-height:1.8}
+.xp{display:grid;grid-template-columns:200px 1fr;gap:12px 32px}
+.xp .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+.xp h4{font-size:18px}.xp h4 span{color:var(--muted);font-weight:400}
+.xp ul{color:var(--muted);margin:8px 0 24px 18px;font-size:15px}
+footer{padding:64px 0;border-top:1px solid var(--line)}
+footer h2{font-size:40px}
+.contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+small{color:var(--muted);display:block;margin-top:48px;font-family:var(--mono);font-size:12px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.pipe{grid-template-columns:1fr}.docs{grid-template-columns:repeat(2,1fr)}.xp{grid-template-columns:1fr}nav ul{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">damilola<span>.qa</span></a>
+  <ul><li><a href="#work">Projects</a></li><li><a href="#defects">Defects found</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#cicd">CI/CD</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<main id="top">
+<header><div class="wrap">
+  <div class="kicker">LEAD QA ENGINEER · REMOTE · LAGOS (WAT, UTC+1)</div>
+  <h1>I find the bugs that cost money, <em>then make sure they never come back.</em></h1>
+  <p class="lede">Damilola Najeem. 3+ years leading QA for SaaS, travel and commerce products across US, UK and Canadian teams. I write the test strategy, build the automation (Playwright, Selenium, Cypress, API), and own the CI quality gates that decide what ships.</p>
+  <div class="cta">
+    <a class="btn primary" href="#work">See the test suites</a>
+    <a class="btn" href="https://github.com/daminaj/qa-leadership">QA leadership docs</a>
+    <a class="btn" href="https://www.linkedin.com/in/damilola-najeem-742218368">LinkedIn</a>
+  </div>
+  <div class="run" aria-label="Latest regression run summary">
+    <div class="bar"><i></i><i></i><i></i>&nbsp; nightly regression · staging</div>
+<pre><b>ereva-api-tests</b>        pytest + newman   <span class="ok">✓ 51 passed</span>  <span class="x">1 known defect</span>   31/31 assertions
+<b>ereva-playwright-tests</b> chromium·firefox·webkit  <span class="ok">✓ 28 passed</span>  <span class="x">4 known (a11y)</span>
+<b>vobb-selenium-tests</b>    grid: chrome·firefox·edge <span class="ok">✓ 21 passed</span>  <span class="x">2 known defects</span>
+<b>washr-cypress-tests</b>    cy.intercept + axe     <span class="ok">✓ 23 passed</span>  <span class="x">1 known defect</span>
+<span class="ok">quality gate: PASS</span> · 0 flaky · 5 defects reported with reproducible tests</pre>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="stats">
+    <div class="stat"><strong>128</strong><span>automated tests across 4 frameworks, run on up to 3 browsers each</span></div>
+    <div class="stat"><strong>5</strong><span>real defects found and reproduced in automation</span></div>
+    <div class="stat"><strong>3</strong><span>live products tested: commerce, travel SaaS, ops SaaS</span></div>
+    <div class="stat"><strong>−40%</strong><span>manual release verification after CI gates (Vobb)</span></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Every suite tests a real, deployed product from the outside, the way a user or attacker would. Each one ships with CI pipelines, reports and its own README.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="tag">API · PYTHON · POSTMAN</div>
+      <h3>Ereva API: ticketing and commerce rules</h3>
+      <p>Seat inventory, oversell protection, single-use door admission, JSON Schema contracts and a full 401/403 access-control matrix against a NestJS + Supabase API.</p>
+      <div class="chips"><span class="chip">pytest</span><span class="chip">requests</span><span class="chip">jsonschema</span><span class="chip">Postman</span><span class="chip">Newman</span><span class="chip">Allure</span></div>
+      <div class="meta"><span class="p">52 tests + 31 assertions</span><span class="d">DEF-003</span></div>
+      <div class="links"><a href="https://github.com/daminaj/ereva-api-tests">Code</a><a href="https://daminaj.github.io/ereva-api-tests/">Report</a></div>
+    </article>
+    <article class="card">
+      <div class="tag">UI · PLAYWRIGHT · PYTHON</div>
+      <h3>Ereva storefront: browse, book, check in</h3>
+      <p>Page Object Model, API-seeded fixtures, 4 parallel workers, axe-core accessibility gate and mobile checks. Got the flaky rate from 3% to 0 by fixing a shared-session design flaw instead of adding retries.</p>
+      <div class="chips"><span class="chip">Playwright</span><span class="chip">pytest-xdist</span><span class="chip">axe-core</span><span class="chip">traces</span><span class="chip">3 browsers</span></div>
+      <div class="meta"><span class="p">32 tests × 3 browsers</span><span class="d">DEF-001</span></div>
+      <div class="links"><a href="https://github.com/daminaj/ereva-playwright-tests">Code</a><a href="https://daminaj.github.io/ereva-playwright-tests/">Allure report</a></div>
+    </article>
+    <article class="card">
+      <div class="tag">UI · SELENIUM · JAVA</div>
+      <h3>Vobb OS: cross-browser on Selenium Grid</h3>
+      <p>Travel-agency SaaS. TestNG data providers, ThreadLocal drivers for safe parallel runs, Selenium Grid 4 in Docker (Chrome, Firefox, Edge), Allure with screenshots on failure.</p>
+      <div class="chips"><span class="chip">Java 21</span><span class="chip">Selenium 4</span><span class="chip">TestNG</span><span class="chip">Grid</span><span class="chip">Docker</span><span class="chip">Maven</span></div>
+      <div class="meta"><span class="p">21 tests × 3 browsers</span><span class="d">DEF-004 · DEF-005</span></div>
+      <div class="links"><a href="https://github.com/daminaj/vobb-selenium-tests">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="tag">UI · CYPRESS · JS</div>
+      <h3>Washr OS: failure-mode testing with stubs</h3>
+      <p>Laundry-business SaaS. cy.intercept simulates wrong credentials, server errors and network loss, and asserts what the browser sends as well as what it shows.</p>
+      <div class="chips"><span class="chip">Cypress 13</span><span class="chip">cy.intercept</span><span class="chip">cypress-axe</span><span class="chip">matrix CI</span></div>
+      <div class="meta"><span class="p">23 tests</span><span class="d">DEF-006</span></div>
+      <div class="links"><a href="https://github.com/daminaj/washr-cypress-tests">Code</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="defects"><div class="wrap">
+  <h2>Defects found</h2>
+  <p class="sub">Building these suites surfaced real issues. Each one has a written report and a test that fails until it's fixed, so it can't quietly come back.</p>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>ID</th><th>Product</th><th>What was wrong</th><th>Severity</th><th>Caught by</th></tr></thead>
+    <tbody>
+      <tr><td><code>DEF-001</code></td><td>Ereva</td><td>Text contrast below WCAG 2.2 AA on 4 key pages (24 elements)</td><td><span class="sev">S3</span></td><td>Playwright + axe</td></tr>
+      <tr><td><code>DEF-003</code></td><td>Ereva API</td><td>Non-members get a 400 listing the request schema instead of a 403</td><td><span class="sev">S4</span></td><td>pytest security suite</td></tr>
+      <tr><td><code>DEF-004</code></td><td>Vobb OS</td><td>Password field unlabeled for screen readers; show-password icon not keyboard-reachable</td><td><span class="sev">S3</span></td><td>Selenium a11y check</td></tr>
+      <tr><td><code>DEF-005</code></td><td>Vobb OS</td><td>Sign-up hint omits the uppercase rule the form enforces</td><td><span class="sev">S4</span></td><td>Selenium data-driven test</td></tr>
+      <tr><td><code>DEF-006</code></td><td>Washr</td><td>Network failure on sign-in is shown as "Invalid email or password"</td><td><span class="sev">S3</span></td><td>Cypress network stub</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:20px"><a href="https://github.com/daminaj/qa-leadership/blob/main/docs/06-bug-reports-and-triage.md">Read the full bug reports and triage process →</a></p>
+</div></section>
+
+<section id="leadership"><div class="wrap">
+  <h2>QA leadership kit</h2>
+  <p class="sub">The documents a QA lead owns, written for one real product (Ereva) and backed by the test results above.</p>
+  <div class="docs">
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/01-test-strategy.md"><b>01</b>Test strategy</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/02-test-plan.md"><b>02</b>Test plan</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/03-risk-based-testing.md"><b>03</b>Risk-based testing</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/04-traceability-matrix.md"><b>04</b>Traceability matrix</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/05-test-suites-and-cases.md"><b>05</b>Suites &amp; test cases</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/06-bug-reports-and-triage.md"><b>06</b>Bug reports &amp; triage</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/07-release-signoff.md"><b>07</b>Release sign-off</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/08-qa-metrics.md"><b>08</b>QA metrics</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/09-quality-gates-and-roadmap.md"><b>09</b>Quality gates &amp; roadmap</a>
+    <a class="doc" href="https://github.com/daminaj/qa-leadership/blob/main/docs/10-case-study-ereva-ci.md"><b>10</b>Case study: product CI</a>
+  </div>
+</div></section>
+
+<section id="cicd"><div class="wrap">
+  <h2>CI/CD quality gates</h2>
+  <p class="sub">The same suites run in GitHub Actions and Jenkins. Fast checks block pull requests; the full cross-browser run happens nightly; known defects are tracked without blocking.</p>
+  <div class="pipe">
+    <div class="stage"><b>Pull request</b><div>API smoke + security<br>Contract schemas<br>UI smoke (Chromium)<br>≈ 2 min</div></div>
+    <div class="stage"><b>Merge to main</b><div>Full API regression<br>Postman / Newman<br>Full UI suite<br>Allure → GitHub Pages</div></div>
+    <div class="stage"><b>Nightly</b><div>Playwright × 3 browsers<br>Selenium Grid × 3<br>Cypress matrix<br>a11y scans + cleanup</div></div>
+    <div class="stage"><b>Release</b><div>All gates green<br>0 open S1/S2<br>Sign-off report<br>Go / no-go</div></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">The portfolio reflects how I already work.</p>
+  <div class="xp">
+    <div class="when">Jun 2024 – now</div>
+    <div><h4>Lead Software QA Engineer <span>· Vobb.io (London, remote)</span></h4>
+      <ul><li>Led QA for a 7-person delivery team (3 QA engineers, 4 developers) on a travel-agency SaaS with AI features</li>
+      <li>Playwright + Postman automation in GitHub Actions on every PR: −40% manual release verification, +30% coverage</li>
+      <li>End-to-end checks of search, booking and payments: −35% post-release issues</li></ul></div>
+    <div class="when">Oct 2023 – Dec 2024</div>
+    <div><h4>Software QA Engineer (Contract) <span>· PlateHack (Toronto, remote)</span></h4>
+      <ul><li>Built Cypress, Playwright, Selenium and Jest frameworks: −50% testing effort</li><li>Owned QA sign-off and bug triage across sprints</li></ul></div>
+    <div class="when">Jun 2023 – Feb 2025</div>
+    <div><h4>Software QA Engineer <span>· Qelixum (Lagos)</span></h4>
+      <ul><li>REST API test strategy and Postman automation: +40% coverage</li><li>JMeter performance testing: −25% average response time</li></ul></div>
+    <div class="when">Apr – Sep 2022</div>
+    <div><h4>QA Testing Intern <span>· Code Village (Ilorin)</span></h4>
+      <ul><li>100+ manual and automated tests across web and mobile; Jira and TestRail</li></ul></div>
+  </div>
+  <div class="chips" style="margin-top:8px">
+    <span class="chip">Playwright</span><span class="chip">Selenium</span><span class="chip">Cypress</span><span class="chip">Appium</span><span class="chip">Postman/Newman</span><span class="chip">pytest</span><span class="chip">TestNG</span><span class="chip">JMeter</span><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Allure</span><span class="chip">axe-core</span><span class="chip">TestRail</span><span class="chip">Jira / ClickUp</span><span class="chip">AI/ML testing</span><span class="chip">MSc Statistics</span>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Looking for a Senior or Lead QA?</h2>
+  <p class="lede">Open to remote roles. Comfortable overlapping with US, UK and Canadian hours.</p>
+  <div class="contact">
+    <a class="btn primary" href="mailto:damilolanajeem@gmail.com">damilolanajeem@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/damilola-najeem-742218368">LinkedIn</a>
+    <a class="btn" href="https://github.com/daminaj">GitHub</a>
+  </div>
+  <small>Tested products are used with permission. Product source code stays private; only the test suites are public.</small>
+</div></footer>
+</body>
+</html>
