@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk-based testing · Damilola Najeem</title><meta name="description" content="Every feature scored likelihood × impact, and what each score means for coverage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link on" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 03 of 10</div>
+<h1>Risk-Based Testing<br><span class="soft">Ereva</span></h1>
+<p class="doc-blurb">Every feature scored likelihood × impact, and what each score means for coverage.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/03-risk-based-testing.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#how-this-drives-the-suite">How this drives the suite</a><a href="#results-this-cycle">Results this cycle</a></div></details>
+<article class="prose"><p>Risk score = <strong>Likelihood (1–5) × Impact (1–5)</strong>. Scores of 15+ are High, 8–14 Medium, under 8 Low. The score sets test depth and automation priority.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>L</th>
+<th>I</th>
+<th>Score</th>
+<th>Level</th>
+<th>Test response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Tickets oversold under concurrent checkout</td>
+<td>3</td>
+<td>5</td>
+<td>15</td>
+<td><span class="badge bad">High</span></td>
+<td>API oversell + sold-out tests every PR; exploratory race test each release</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>A ticket admits more than once at the door</td>
+<td>2</td>
+<td>5</td>
+<td>10→<strong>15</strong>*</td>
+<td><span class="badge bad">High</span></td>
+<td>Admit-once tests in PR gate (*raised: direct revenue and safety impact)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Customer reaches organizer or admin routes</td>
+<td>2</td>
+<td>5</td>
+<td>10→<strong>15</strong>*</td>
+<td><span class="badge bad">High</span></td>
+<td>401/403 matrix, forged token, role tests on every PR</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Checkout accepts invalid buyer data</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+<td><span class="badge warn">Medium</span></td>
+<td>Boundary and format tests (API + UI)</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Draft or cancelled events leak into public catalog</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td><span class="badge warn">Medium</span></td>
+<td>Draft/cancel visibility tests</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Wrong price or currency shown</td>
+<td>2</td>
+<td>5</td>
+<td>10</td>
+<td><span class="badge warn">Medium</span></td>
+<td>Contract tests on currency enum and integer minor units</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Accessibility barriers block buyers</td>
+<td>4</td>
+<td>3</td>
+<td>12</td>
+<td><span class="badge warn">Medium</span></td>
+<td>axe-core scans on key pages; manual screen-reader pass</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Sign-in errors mislead users</td>
+<td>3</td>
+<td>2</td>
+<td>6</td>
+<td><span class="badge ok">Low</span></td>
+<td>Error-message checks with stubbed responses</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Layout breaks on mobile</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+<td><span class="badge warn">Medium</span></td>
+<td>390px checks, no horizontal scroll</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Staging cold start causes false failures</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+<td><span class="badge warn">Medium</span></td>
+<td>Wake step + single retry, flaky-test tracking</td>
+</tr>
+</tbody>
+</table></div>
+<p>* Impact-led override: any risk with Impact 5 and a safety, money or data-exposure angle is treated as High.</p>
+<h2 id="how-this-drives-the-suite">How this drives the suite</h2>
+<ul>
+<li><strong>PR gate</strong> runs every High-risk check (R1–R3) plus smoke. Target under 10 minutes.</li>
+<li><strong>Nightly</strong> runs everything, on three browsers for UI.</li>
+<li><strong>Exploratory charters</strong> focus on High risks where automation is weakest (true concurrency, real scanners).</li>
+</ul>
+<h2 id="results-this-cycle">Results this cycle</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Protected: 409 "Only N left" on oversell; sold-out state shown in UI</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Protected: second scan returns <code>already_used</code></td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Protected for access; <strong>DEF-003</strong> found (validation runs before the membership check)</td>
+</tr>
+<tr>
+<td>R7</td>
+<td><strong>DEF-001</strong> found: colour contrast below AA on 4 pages</td>
+</tr>
+<tr>
+<td>R8</td>
+<td><strong>DEF-006</strong> (Washr) found: network failure shown as wrong password</td>
+</tr>
+</tbody>
+</table></div></article><nav class="pn"><a href="02-test-plan.html"><small>← Previous</small>Test plan</a><a class="r" href="04-traceability-matrix.html"><small>Next →</small>Traceability matrix</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

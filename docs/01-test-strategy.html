@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test strategy · Damilola Najeem</title><meta name="description" content="How quality is assured: levels, ownership, techniques, automation and CI gates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link on" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 01 of 10</div>
+<h1>Test Strategy<br><span class="soft">Ereva Ticketing &amp; Commerce Platform</span></h1>
+<p class="doc-blurb">How quality is assured: levels, ownership, techniques, automation and CI gates.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/01-test-strategy.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#1-purpose">1. Purpose</a><a href="#2-quality-goals">2. Quality goals</a><a href="#3-scope">3. Scope</a><a href="#4-test-levels-and-ownership">4. Test levels and ownership</a><a href="#5-test-design-approach">5. Test design approach</a><a href="#6-automation-strategy">6. Automation strategy</a><a href="#7-cicd-integration-and-quality-gates">7. CI/CD integration and quality gates</a><a href="#8-environments">8. Environments</a><a href="#9-defect-management">9. Defect management</a><a href="#10-metrics-reported-each-sprint">10. Metrics (reported each sprint)</a><a href="#11-entry-and-exit-criteria">11. Entry and exit criteria</a><a href="#12-risks-to-the-testing-itself">12. Risks to the testing itself</a><a href="#13-roles">13. Roles</a><a href="#14-review">14. Review</a></div></details>
+<article class="prose"><div class="tbl"><table class="meta">
+<tbody>
+<tr>
+<td>Document owner</td>
+<td>Damilola Najeem, QA Lead</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Approved for portfolio use</td>
+</tr>
+<tr>
+<td>Applies to</td>
+<td>Ereva customer storefront, organizer workspace, admin console and REST API; the same approach is reused for the Vobb OS and Washr OS suites</td>
+</tr>
+<tr>
+<td>Related docs</td>
+<td>Test Plan (02), Risk-Based Testing (03), RTM (04), Quality Gates (09)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Ereva is a live product (NestJS/Fastify API, PostgreSQL/Drizzle, Supabase auth, three Next.js apps). All testing in this portfolio runs black-box against its staging environment.</p>
+</blockquote>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Define <strong>how</strong> quality is assured for a ticketing and commerce product that handles bookings, installment plans and ticket check-in: what we test, at which level, with which tools, who owns it, and what must be true before code merges and before a release ships. The Test Plan (02) applies this strategy to a specific release.</p>
+<h2 id="2-quality-goals">2. Quality goals</h2>
+<ol>
+<li><strong>No commercial-integrity defects in production</strong>: prices, service fees, installment schedules and ticket inventory are always correct, and a ticket can never be used twice.</li>
+<li><strong>Fast feedback</strong>: a developer knows within 10 minutes of opening a PR whether they broke a critical path.</li>
+<li><strong>Releasable at any time</strong>: the main branch always passes its quality gates.</li>
+<li><strong>Evidence-based sign-off</strong>: every release decision is backed by a report, not opinion.</li>
+</ol>
+<h2 id="3-scope">3. Scope</h2>
+<p><strong>In scope:</strong> event discovery and search, free ticket registration, ticket types and limits, installment (pay-in-parts) plans, customer account and ticket wallet, QR check-in, free digital-product delivery, organizer publishing and campaign drafting, admin operations; REST API (<code>/api/v1</code>); role and session security (customer, organizer, admin); cross-browser UI (Chrome, Firefox, Edge, WebKit) and mobile viewports; accessibility (WCAG 2.2 AA) on booking flows; API performance baseline.
+<strong>Out of scope:</strong> live card processing with Stripe (not yet released; tested only through the payments test provider), fundraising/payouts (out of product scope), penetration testing (a lightweight OWASP checklist is in scope; a full pentest is not).</p>
+<h2 id="4-test-levels-and-ownership">4. Test levels and ownership</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it proves</th>
+<th>Owner</th>
+<th>Tooling</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>Logic in isolation</td>
+<td>Developers</td>
+<td>Framework of the codebase</td>
+<td>Every commit</td>
+</tr>
+<tr>
+<td>API / service</td>
+<td>Business rules, contracts, negative and boundary cases</td>
+<td>QA + Dev</td>
+<td>Postman/Newman, Python pytest + requests, JSON Schema</td>
+<td>Every PR</td>
+</tr>
+<tr>
+<td>UI end-to-end</td>
+<td>Critical user journeys work in a real browser</td>
+<td>QA</td>
+<td>Playwright (Python), Selenium (Java) + TestNG</td>
+<td>Smoke on PR, full regression nightly</td>
+</tr>
+<tr>
+<td>Non-functional</td>
+<td>Performance baseline, accessibility, basic security</td>
+<td>QA</td>
+<td>JMeter/k6, axe-core, OWASP checklist</td>
+<td>Nightly / pre-release</td>
+</tr>
+<tr>
+<td>Exploratory</td>
+<td>Unknown unknowns, UX, edge behaviour</td>
+<td>QA (session-based)</td>
+<td>Charters + notes</td>
+<td>Every sprint, before sign-off</td>
+</tr>
+<tr>
+<td>UAT</td>
+<td>Fit for business purpose</td>
+<td>Product owner</td>
+<td>Acceptance checklist</td>
+<td>Pre-release</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test pyramid target:</strong> about 70% unit, 20% API, 10% UI. UI tests only cover journeys where the browser itself adds risk; everything else is pushed down to the API layer, because it's faster and less flaky.</p>
+<h2 id="5-test-design-approach">5. Test design approach</h2>
+<ul>
+<li><strong>Risk-based prioritisation</strong> (see 03): each feature is scored Likelihood × Impact; P1 risks get automated regression <em>and</em> exploratory coverage.</li>
+<li><strong>Techniques:</strong> equivalence partitioning and boundary values (ticket quantity: 0, 1, limit, limit + 1; prices: free, minimum, maximum), decision tables (publish rules: only free items can be published in this release), state transitions (ticket: reserved → issued → checked-in → cannot re-enter; installment plan: active → paid → overdue), pairwise for browser × OS, error guessing for auth/session.</li>
+<li><strong>Commercial-integrity checks:</strong> every booking test asserts inventory decremented, fee calculated, ticket issued once and visible in the account, not just a success message. Concurrency tests try to oversell the last ticket and to check in the same QR twice.</li>
+<li><strong>Contract testing:</strong> API responses are validated against JSON Schemas so breaking changes fail fast.</li>
+<li><strong>Test data:</strong> seeded test accounts per role (<code>*@ereva.test</code>), events created through the API at test start with unique names, isolated per test. No test depends on another test's data.</li>
+</ul>
+<h2 id="6-automation-strategy">6. Automation strategy</h2>
+<ul>
+<li><strong>Selection rule:</strong> automate if the test is repeatable, high-risk, and stable in behaviour. Keep manual if it's one-off, highly visual, or still changing.</li>
+<li><strong>Frameworks:</strong> Page Object Model, fixtures for setup/teardown, config by environment variables, no hard-coded waits, retries limited to 1 and tracked as a flakiness signal.</li>
+<li><strong>Flakiness policy:</strong> a test that fails then passes on retry is tagged <code>@flaky</code>, ticketed, and fixed or quarantined within 2 working days. Quarantined tests don't block merges but are reported every day.</li>
+<li><strong>Reporting:</strong> Allure (Java/Python) and Playwright HTML report with traces/videos, published to GitHub Pages from CI; Newman HTML extra report for API.</li>
+</ul>
+<h2 id="7-cicd-integration-and-quality-gates">7. CI/CD integration and quality gates</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Trigger</th>
+<th>Must pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR gate</td>
+<td>Pull request (GitHub Actions)</td>
+<td>Lint, API smoke, UI smoke (Chromium), 0 new P1/P2 failures, ≤ 10 min</td>
+</tr>
+<tr>
+<td>Main gate</td>
+<td>Merge to main</td>
+<td>Full API suite, UI regression on 3 browsers in parallel</td>
+</tr>
+<tr>
+<td>Nightly</td>
+<td>Schedule (Jenkins + GH Actions)</td>
+<td>Full regression, accessibility scan, performance baseline (p95 within 10% of last good run)</td>
+</tr>
+<tr>
+<td>Release gate</td>
+<td>Release candidate tag</td>
+<td>All above green, 0 open P1, ≤ 2 open P2 with agreed workaround, sign-off report approved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-environments">8. Environments</h2>
+<ul>
+<li><strong>Staging:</strong> ereva-storefront-staging.vercel.app plus the staging API; the target for portfolio suites.</li>
+<li><strong>Local / CI:</strong> local Supabase + seeded API (as in the product's own CI) so pipelines don't depend on staging uptime.</li>
+<li>Browsers run headless in CI, via Selenium Grid in Docker for the Java suite.</li>
+</ul>
+<h2 id="9-defect-management">9. Defect management</h2>
+<ul>
+<li>Tracked in GitHub Issues (Jira-style fields: severity, priority, component, environment, steps, expected/actual, evidence).</li>
+<li><strong>Severity:</strong> S1 wrong price/fee, oversold or duplicate ticket, data exposure across roles, S2 core flow blocked, S3 degraded with workaround, S4 cosmetic.</li>
+<li><strong>Triage:</strong> twice a week with dev lead and PO; S1 is triaged immediately. Full process in 06-defect-triage.</li>
+</ul>
+<h2 id="10-metrics-reported-each-sprint">10. Metrics (reported each sprint)</h2>
+<p>Automated coverage of P1/P2 requirements, pass rate, flaky-test rate, defect leakage (found after release ÷ total), mean time to detect, defect density by component, PR-gate duration. Targets and the dashboard are in 08-qa-metrics.</p>
+<h2 id="11-entry-and-exit-criteria">11. Entry and exit criteria</h2>
+<p><strong>Entry:</strong> build deployed to test, smoke passes, acceptance criteria written, test data available.
+<strong>Exit:</strong> all P1 test cases executed and passing, 100% of P1 requirements traced to a test, no open S1, open S2s accepted by PO, sign-off report published.</p>
+<h2 id="12-risks-to-the-testing-itself">12. Risks to the testing itself</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staging down or data changed by others</td>
+<td>Health check before runs; self-created test data; local stack as fallback</td>
+</tr>
+<tr>
+<td>Flaky UI tests erode trust</td>
+<td>Flakiness policy above, API-first pyramid</td>
+</tr>
+<tr>
+<td>Shared data collisions</td>
+<td>Per-test data via API, unique usernames</td>
+</tr>
+<tr>
+<td>Over-automation of low-value UI checks</td>
+<td>Selection rule in §6, reviewed each quarter</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="13-roles">13. Roles</h2>
+<ul>
+<li><strong>QA Lead:</strong> owns this strategy, quality gates, metrics and release sign-off recommendation.</li>
+<li><strong>QA Engineers:</strong> design and automate tests, exploratory sessions, defect reporting.</li>
+<li><strong>Developers:</strong> unit tests, fix defects, keep the PR gate green.</li>
+<li><strong>Product Owner:</strong> acceptance criteria, UAT, final go/no-go.</li>
+</ul>
+<h2 id="14-review">14. Review</h2>
+<p>Reviewed every quarter, or when architecture, tooling or the risk profile changes.</p></article><nav class="pn"><span></span><a class="r" href="02-test-plan.html"><small>Next →</small>Test plan</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

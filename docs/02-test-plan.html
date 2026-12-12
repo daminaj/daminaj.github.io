@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test plan · Damilola Najeem</title><meta name="description" content="The strategy applied to one release: scope, schedule, entry and exit criteria.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link on" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 02 of 10</div>
+<h1>Test Plan<br><span class="soft">Ereva December 2026 Release (Ticketing, Check-in, Account)</span></h1>
+<p class="doc-blurb">The strategy applied to one release: scope, schedule, entry and exit criteria.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/02-test-plan.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#1-objective">1. Objective</a><a href="#2-features-in-scope">2. Features in scope</a><a href="#3-approach-per-feature">3. Approach per feature</a><a href="#4-environments-and-data">4. Environments and data</a><a href="#5-schedule">5. Schedule</a><a href="#6-entry-and-exit-criteria">6. Entry and exit criteria</a><a href="#7-deliverables">7. Deliverables</a><a href="#8-risks-to-the-plan">8. Risks to the plan</a><a href="#9-roles">9. Roles</a></div></details>
+<article class="prose"><div class="tbl"><table class="meta">
+<tbody>
+<tr>
+<td>Owner</td>
+<td>Damilola Najeem, QA Lead</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>December 2026 (staging)</td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td><a href="01-test-strategy.html">01 Test Strategy</a></td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Executed. See <a href="07-release-signoff.html">07 Release Sign-off</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-objective">1. Objective</h2>
+<p>Confirm that the December 2026 release lets organizers publish free events, lets buyers book and keep tickets, and lets door staff admit each ticket exactly once, with no regressions in sign-in, discovery or accessibility.</p>
+<h2 id="2-features-in-scope">2. Features in scope</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Risk (see 03)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Public event catalog, search and filters</td>
+<td><span class="badge warn">Medium</span></td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Free checkout (guest and signed-in)</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Seat inventory and oversell protection</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Ticket wallet in the customer account</td>
+<td><span class="badge bad">High</span></td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Door admission (QR / ticket code)</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Organizer event lifecycle (draft → publish → cancel)</td>
+<td><span class="badge bad">High</span></td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Authentication and role boundaries</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Accessibility (WCAG 2.2 AA) and mobile layout</td>
+<td><span class="badge warn">Medium</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Out of scope:</strong> paid checkout with Paystack/Stripe (no payout account on staging), installment charging jobs, poster generator, admin console.</p>
+<h2 id="3-approach-per-feature">3. Approach per feature</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>API (pytest / Postman)</th>
+<th>UI (Playwright)</th>
+<th>Exploratory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Contract + filters</td>
+<td>Search, filters, open event</td>
+<td>Empty states, long titles</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Contract, validation boundaries</td>
+<td>Guest + signed-in booking</td>
+<td>Double-click submit, back button</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Oversell 409, sold-out</td>
+<td>Quantity cap, sold-out state</td>
+<td>Two browsers racing for last seat</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Wallet contents</td>
+<td>Booking visible in account</td>
+<td>Guest → sign-up merge</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Admit once, already used, invalid</td>
+<td>—</td>
+<td>Scan speed, offline scanner</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Create, publish, cancel, delete rules</td>
+<td>—</td>
+<td>Edit after tickets issued</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>401/403 matrix, forged token</td>
+<td>Sign-in, sign-out, protected routes</td>
+<td>Session expiry</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>—</td>
+<td>axe-core scans, 390px viewport</td>
+<td>Screen reader pass on booking</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-environments-and-data">4. Environments and data</h2>
+<ul>
+<li>Staging: storefront, workspace and API (<code>ereva-api-staging</code>), Supabase project <code>ereva-staging</code>.</li>
+<li>Dedicated test accounts: one customer, one organizer with org "QA Portfolio Test Org".</li>
+<li>Every automated test creates its own event (prefix <code>QA Auto</code>) and cancels it afterwards; a cleanup script runs after every CI job.</li>
+</ul>
+<h2 id="5-schedule">5. Schedule</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Risk workshop, test design, RTM</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>API automation, contract schemas</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>UI automation, accessibility scans</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Exploratory sessions, defect triage</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Regression on 3 browsers, sign-off report</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-entry-and-exit-criteria">6. Entry and exit criteria</h2>
+<p><strong>Entry:</strong> staging deploy green in product CI; health endpoint up; test accounts confirmed.
+<strong>Exit:</strong> all High-risk requirements covered and passing; no open S1/S2; every S3/S4 triaged with an owner; sign-off report published.</p>
+<h2 id="7-deliverables">7. Deliverables</h2>
+<p>Test cases (05), RTM (04), defect reports (06), automation reports in CI, sign-off report (07), metrics (08).</p>
+<h2 id="8-risks-to-the-plan">8. Risks to the plan</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Render free tier sleeps (cold start 30–60s)</td>
+<td>CI "wake" step with retries; client retries once on 502/503/504</td>
+</tr>
+<tr>
+<td>Shared customer account across parallel UI workers</td>
+<td>Sign-out is global, so session tests run in one xdist group</td>
+</tr>
+<tr>
+<td>Staging data visible to real visitors</td>
+<td>Test events cancelled in teardown; nightly cleanup</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-roles">9. Roles</h2>
+<p>QA Lead: plan, triage, sign-off. QA Engineers: automation, exploratory. Developers: fixes, unit tests. Product owner: go/no-go.</p></article><nav class="pn"><a href="01-test-strategy.html"><small>← Previous</small>Test strategy</a><a class="r" href="03-risk-based-testing.html"><small>Next →</small>Risk-based testing</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug reports &amp; triage · Damilola Najeem</title><meta name="description" content="Real defect reports and the triage process behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link on" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 06 of 10</div>
+<h1>Bug Reports and Defect Triage</h1>
+<p class="doc-blurb">Real defect reports and the triage process behind them.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/06-bug-reports-and-triage.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#triage-process">Triage process</a><a href="#defect-log-found-while-building-this-portfolio-on-staging">Defect log (found while building this portfolio, on staging)</a></div></details>
+<article class="prose"><h2 id="triage-process">Triage process</h2>
+<ol>
+<li><strong>Log</strong> with the template below, with evidence (request/response, screenshot, trace).</li>
+<li><strong>Triage</strong> twice a week (QA Lead, Dev Lead, Product Owner); S1 is triaged within 1 hour.</li>
+<li><strong>Severity</strong> is QA's call (impact). <strong>Priority</strong> is Product's call (when to fix).</li>
+<li><strong>Reproduce in automation</strong>: every accepted defect gets a failing test tagged <code>known-defect</code> (xfail in pytest, a <code>known-defect</code> TestNG group, a Cypress env-gated test). It runs in a separate, non-blocking job, and moves into regression when fixed.</li>
+<li><strong>Verify and close</strong>: the known-defect test passes, then is promoted.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Meaning</th>
+<th>Target fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 Critical</td>
+<td>Wrong money/ticket movement, data exposure, outage</td>
+<td>Hotfix, same day</td>
+</tr>
+<tr>
+<td>S2 Major</td>
+<td>Core flow blocked, no workaround</td>
+<td>Current sprint</td>
+</tr>
+<tr>
+<td>S3 Moderate</td>
+<td>Degraded, workaround exists; WCAG AA failure</td>
+<td>Next sprint</td>
+</tr>
+<tr>
+<td>S4 Minor</td>
+<td>Cosmetic, wording, low-risk hardening</td>
+<td>Backlog</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="defect-log-found-while-building-this-portfolio-on-staging">Defect log (found while building this portfolio, on staging)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Product</th>
+<th>Title</th>
+<th>Sev</th>
+<th>Status</th>
+<th>Automated reproduction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEF-001</td>
+<td>Ereva</td>
+<td>Text colour contrast below WCAG AA on 4 key pages</td>
+<td>S3</td>
+<td><span class="badge warn">Open</span></td>
+<td><code>ereva-playwright-tests</code> a11y (xfail)</td>
+</tr>
+<tr>
+<td>DEF-003</td>
+<td>Ereva API</td>
+<td>Body validation runs before the organization membership check</td>
+<td>S4</td>
+<td><span class="badge warn">Open</span></td>
+<td><code>test_non_member_gets_403_before_validation</code> (strict xfail)</td>
+</tr>
+<tr>
+<td>DEF-004</td>
+<td>Vobb OS</td>
+<td>Password field has no programmatic label; show-password icon is not keyboard-operable</td>
+<td>S3</td>
+<td><span class="badge warn">Reported to client</span></td>
+<td><code>LoginTest.passwordControlsHaveAccessibleNames</code></td>
+</tr>
+<tr>
+<td>DEF-005</td>
+<td>Vobb OS</td>
+<td>Sign-up password hint omits the uppercase rule the validator enforces</td>
+<td>S4</td>
+<td><span class="badge warn">Reported to client</span></td>
+<td><code>SignupValidationTest.passwordHintMatchesTheRulesEnforced</code></td>
+</tr>
+<tr>
+<td>DEF-006</td>
+<td>Washr</td>
+<td>A network failure on sign-in is shown as "Invalid email or password"</td>
+<td>S3</td>
+<td><span class="badge warn">Open</span></td>
+<td><code>login.cy.js</code> known-defect test</td>
+</tr>
+<tr>
+<td>OBS-01</td>
+<td>Ereva</td>
+<td>Signing out ends the session on every device (global sign-out)</td>
+<td>—</td>
+<td><span class="badge warn">Needs product decision</span></td>
+<td><code>xdist_group</code> isolation in UI suite</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="def-001-colour-contrast-below-wcag-22-aa-on-key-pages">DEF-001 — Colour contrast below WCAG 2.2 AA on key pages</h3>
+<div class="tbl"><table class="meta">
+<tbody>
+<tr>
+<td>Environment</td>
+<td>ereva-storefront-staging, Chrome 158, 1280×900</td>
+</tr>
+<tr>
+<td>Severity / Priority</td>
+<td>S3 / P2</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>WCAG 2.2 SC 1.4.3 Contrast (Minimum), 4.5:1 for body text</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Run axe-core (tags wcag2a, wcag2aa, wcag22aa) on <code>/</code>, <code>/events</code>, <code>/pricing</code>, <code>/account/login</code></td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>No serious violations</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td><code>color-contrast</code> (serious): home 5 nodes, events 12, pricing 6, login 1. Mostly secondary text and category chips on light backgrounds</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>Low-vision users struggle to read event metadata; legal exposure in UK/EU markets</td>
+</tr>
+<tr>
+<td>Suggested fix</td>
+<td>Darken the muted text token to reach 4.5:1; re-run the a11y suite</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="def-003-validation-runs-before-the-membership-check-api">DEF-003 — Validation runs before the membership check (API)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endpoint</td>
+<td><code>POST /api/v1/workspace/events</code></td>
+</tr>
+<tr>
+<td>Severity / Priority</td>
+<td>S4 / P3 (hardening)</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>As a <strong>customer</strong> (not a member), send <code>{}</code> with another organization's <code>x-organization-id</code></td>
+</tr>
+<tr>
+<td>Expected</td>
+<td><code>403 You are not a member of this organization.</code></td>
+</tr>
+<tr>
+<td>Actual</td>
+<td><code>400</code> listing every field rule (<code>title must be longer than or equal to 3 characters</code>, <code>ticketTiers must be an array</code>, …)</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>A non-member learns the request schema; the order of guards differs from GET routes, which correctly return 403</td>
+</tr>
+<tr>
+<td>Suggested fix</td>
+<td>Run the membership guard before the validation pipe on workspace routes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="def-004-vobb-os-password-controls-lack-accessible-names">DEF-004 — Vobb OS: password controls lack accessible names</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment</td>
+<td>os-stg.vobb.io sign-in page, Chrome/Firefox/Edge</td>
+</tr>
+<tr>
+<td>Severity / Priority</td>
+<td>S3 / P2</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>The "Password" <code>&lt;label&gt;</code> has no <code>for</code> attribute and the input has no <code>id</code>/<code>aria-label</code>, so screen readers announce an unnamed edit field. The show-password eye is an <code>&lt;svg role="button"&gt;</code> with no name and no <code>tabindex</code>, so keyboard users can't reach it</td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>Label associated with the input (WCAG 1.3.1, 4.1.2); toggle is a real <code>&lt;button aria-label="Show password"&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="def-005-vobb-os-password-hint-doesnt-match-the-rules">DEF-005 — Vobb OS: password hint doesn't match the rules</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps</td>
+<td>Sign up with <code>abcdefg1</code></td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>Hint lists every rule up front</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>Hint says "at least 8 characters and include a letter, a number, and a special character", but the form then demands an <strong>uppercase</strong> character</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>Avoidable sign-up failures and drop-off</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="def-006-washr-network-failure-reported-as-wrong-credentials">DEF-006 — Washr: network failure reported as wrong credentials</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment</td>
+<td>washr-frontend.vercel.app <code>/login</code></td>
+</tr>
+<tr>
+<td>Severity / Priority</td>
+<td>S3 / P2</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Block the auth host (or go offline) and sign in with valid-looking credentials</td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>"We couldn't reach the server. Check your connection and try again."</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>"Invalid email or password. Please check your credentials and try again."</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>Users reset passwords that were correct, and support tickets rise during outages</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Reproduced when the Supabase auth host was unreachable; Cypress stub <code>forceNetworkError</code> reproduces it</td>
+</tr>
+</tbody>
+</table></div></article><nav class="pn"><a href="05-test-suites-and-cases.html"><small>← Previous</small>Suites &amp; test cases</a><a class="r" href="07-release-signoff.html"><small>Next →</small>Release sign-off</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

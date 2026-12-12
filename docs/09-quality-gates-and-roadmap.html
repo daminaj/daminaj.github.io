@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality gates &amp; roadmap · Damilola Najeem</title><meta name="description" content="What blocks a merge or a release, and where automation goes next.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link on" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 09 of 10</div>
+<h1>Quality Gates and Automation Roadmap</h1>
+<p class="doc-blurb">What blocks a merge or a release, and where automation goes next.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/09-quality-gates-and-roadmap.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#quality-gates">Quality gates</a><a href="#pipeline-map-as-built">Pipeline map (as built)</a><a href="#automation-roadmap-next-2-quarters">Automation roadmap (next 2 quarters)</a><a href="#asks-for-the-vobb-os-team">Asks for the Vobb OS team</a></div></details>
+<article class="prose"><h2 id="quality-gates">Quality gates</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Trigger</th>
+<th>Blocks on</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 PR gate</td>
+<td>Every pull request</td>
+<td>Smoke + security API, smoke UI (Chromium), contract schemas, lint</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td>G2 Main</td>
+<td>Merge to main</td>
+<td>Full API regression, Postman collection, UI regression</td>
+<td>QA</td>
+</tr>
+<tr>
+<td>G3 Nightly</td>
+<td>06:00 Lagos</td>
+<td>Cross-browser UI (3 browsers), a11y scan, cleanup job</td>
+<td>QA</td>
+</tr>
+<tr>
+<td>G4 Release</td>
+<td>Release tag</td>
+<td>G1–G3 green, 0 open S1/S2, sign-off report approved</td>
+<td>QA Lead + PO</td>
+</tr>
+<tr>
+<td>Informational</td>
+<td>Every run</td>
+<td>Known-defect jobs (never block, alert when a defect starts passing)</td>
+<td>QA</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules: retries are capped at 1 and reported; a test that needs a retry twice in a week is quarantined and ticketed; nobody merges on red.</p>
+<h2 id="pipeline-map-as-built">Pipeline map (as built)</h2>
+<pre><code>PR ─► G1: pytest -m &quot;smoke or security&quot;  ─► Newman ─► Playwright -m smoke (chromium)
+main ─► G2: pytest (all) ─► Newman ─► Playwright (all) ─► Allure → GitHub Pages
+nightly ─► G3: Playwright × {chromium, firefox, webkit} ─► Selenium Grid × {chrome, firefox, edge} ─► Cypress × 3 ─► cleanup
+Jenkins mirrors G2/G3 with parallel stages, JUnit trends, Allure and HTML publishing.
+</code></pre>
+<h2 id="automation-roadmap-next-2-quarters">Automation roadmap (next 2 quarters)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Quarter</th>
+<th>Item</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Paid checkout with Paystack test mode (hold → pay → settle → refund)</td>
+<td>Largest untested money path</td>
+</tr>
+<tr>
+<td>Q1</td>
+<td>Concurrency test: 20 parallel buyers for the last 5 seats</td>
+<td>Proves the row-lock invariant at scale</td>
+</tr>
+<tr>
+<td>Q1</td>
+<td>Make a11y job blocking after DEF-001</td>
+<td>Stop accessibility regressions</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>k6 load baseline for <code>/events</code> and <code>/orders/checkout</code> on a paid staging tier</td>
+<td>Performance budget before launch</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Contract tests generated from an OpenAPI spec (Schemathesis)</td>
+<td>Catch drift automatically</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Visual regression on booking and ticket pages</td>
+<td>Brand-critical screens</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Test-data API (seed/reset endpoint)</td>
+<td>Faster, isolated setup instead of UI-adjacent creation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="asks-for-the-vobb-os-team">Asks for the Vobb OS team</h2>
+<p>Authenticated Selenium coverage needs a staging CAPTCHA bypass (Google's reCAPTCHA test keys on staging) and a seeded QA account. Until then, the suite covers sign-in, sign-up, reset and screen-support rules.</p></article><nav class="pn"><a href="08-qa-metrics.html"><small>← Previous</small>QA metrics</a><a class="r" href="10-case-study-ereva-ci.html"><small>Next →</small>Case study: product CI</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

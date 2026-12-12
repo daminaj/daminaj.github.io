@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traceability matrix · Damilola Najeem</title><meta name="description" content="Each requirement traced to the tests that prove it and their latest result.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link on" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 04 of 10</div>
+<h1>Requirements Traceability Matrix<br><span class="soft">Ereva</span></h1>
+<p class="doc-blurb">Each requirement traced to the tests that prove it and their latest result.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/04-traceability-matrix.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+
+<article class="prose"><p>Requirements come from Ereva's API contract and commercial invariants. Every High-risk requirement has at least one automated test at the API level and, where the browser adds risk, one at the UI level.</p>
+<p>Legend: <strong>A</strong> = ereva-api-tests (pytest), <strong>P</strong> = Postman/Newman, <strong>U</strong> = ereva-playwright-tests, <strong>M</strong> = manual / exploratory. Status as of the December 2026 run.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Req</th>
+<th>Requirement</th>
+<th>Risk</th>
+<th>Tests</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ-01</td>
+<td>Health endpoint reports database status</td>
+<td><span class="badge ok">Low</span></td>
+<td>A <code>test_health_reports_ok</code>, P "Health is ok"</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-02</td>
+<td>Public catalog lists only published, upcoming events</td>
+<td>Med</td>
+<td>A <code>test_public_list_hides_drafts</code>, <code>test_draft_event_detail_is_not_public</code>, <code>test_cancel_hides_event_from_listing</code>; P "Draft is not public"</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-03</td>
+<td>Catalog responses follow the contract (currency enum, integer amounts)</td>
+<td>Med</td>
+<td>A <code>test_public_events_match_contract</code>; P "List events matches contract"</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-04</td>
+<td>Search and period filters</td>
+<td><span class="badge ok">Low</span></td>
+<td>A <code>test_events_filter_by_period_returns_list</code>, <code>test_search_with_no_match_returns_empty_list</code>; U <code>test_search_finds_event_by_title</code>, <code>test_when_filter_is_selectable</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-05</td>
+<td>Free tiers issue tickets immediately</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_signed_in_customer_gets_ticket_for_free_event</code>; P "Checkout 1 free ticket"; U <code>test_guest_books_free_ticket</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-06</td>
+<td>Inventory decrements in the same transaction</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_inventory_decrements_after_checkout</code>; P "Seat count went down by one"</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-07</td>
+<td>Orders cannot exceed remaining seats</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_cannot_buy_more_seats_than_remain</code>, <code>test_sold_out_event_rejects_further_orders</code>; P "Overselling is refused"; U <code>test_quantity_capped_at_remaining_seats</code>, <code>test_sold_out_event_cannot_be_booked</code>; M race charter</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-08</td>
+<td>Checkout validates name, email, phone, quantity 1–50</td>
+<td>Med</td>
+<td>A <code>test_quantity_boundaries_are_rejected</code>, <code>test_invalid_buyer_details_are_rejected</code>; U <code>test_required_fields_block_submission</code>, <code>test_invalid_email_is_rejected</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-09</td>
+<td>Guest checkout allowed; tickets attach on sign-in</td>
+<td>Med</td>
+<td>A <code>test_guest_checkout_is_allowed</code>; M guest→account merge</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-10</td>
+<td>Issued tickets appear in the wallet</td>
+<td><span class="badge bad">High</span></td>
+<td>A (wallet assertion in RQ-05 test); P "Ticket is in the wallet"; U <code>test_signed_in_booking_lands_in_account</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-11</td>
+<td>A ticket admits once; concurrent scans resolve to one</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_valid_ticket_is_admitted</code>, <code>test_ticket_cannot_be_used_twice</code>; P "First scan admits", "Second scan is refused"</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-12</td>
+<td>Unknown or malformed codes are rejected</td>
+<td>Med</td>
+<td>A <code>test_unknown_code_is_invalid</code>, <code>test_malformed_codes_are_rejected</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-13</td>
+<td>Customer routes need a valid token</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_customer_routes_require_sign_in</code> (5 routes), <code>test_forged_token_is_rejected</code>; U <code>test_account_requires_sign_in</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-14</td>
+<td>Role is read from membership, never the client</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_customer_cannot_read_another_organizations_workspace</code>, <code>test_customer_cannot_create_events</code>, <code>test_organizer_is_not_platform_admin</code>, <code>test_non_member_gets_403_before_validation</code></td>
+<td>Pass, <strong>DEF-003</strong> open</td>
+</tr>
+<tr>
+<td>RQ-15</td>
+<td>Publishing needs a ticket type, venue and future end time</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_past_event_cannot_be_published</code>, <code>test_event_must_end_after_it_starts</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-16</td>
+<td>Events with tickets can't be deleted, only cancelled</td>
+<td>Med</td>
+<td>A <code>test_event_with_tickets_cannot_be_deleted</code>, <code>test_draft_can_be_deleted</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-17</td>
+<td>Staging uses test-mode payment providers only</td>
+<td><span class="badge bad">High</span></td>
+<td>A <code>test_payment_providers_are_in_test_mode_on_staging</code>; P "Payment providers are in test mode"</td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-18</td>
+<td>WCAG 2.2 AA on key pages</td>
+<td>Med</td>
+<td>U <code>test_no_serious_accessibility_violations</code> (4 pages)</td>
+<td><strong>DEF-001</strong> open</td>
+</tr>
+<tr>
+<td>RQ-19</td>
+<td>Usable on 390px screens</td>
+<td>Med</td>
+<td>U <code>test_mobile_menu_reveals_navigation</code>, <code>test_no_horizontal_scroll_on_mobile</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+<tr>
+<td>RQ-20</td>
+<td>Sign-in, wrong password, sign-out</td>
+<td><span class="badge bad">High</span></td>
+<td>U <code>test_customer_can_sign_in</code>, <code>test_wrong_password_shows_error</code>, <code>test_sign_out_ends_session</code>, <code>test_password_field_is_masked</code></td>
+<td><span class="badge ok">Pass</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Coverage:</strong> 20 of 20 requirements traced; 20 of 20 automated; 8 of 8 High-risk requirements covered at API level and 6 also at UI level.</p></article><nav class="pn"><a href="03-risk-based-testing.html"><small>← Previous</small>Risk-based testing</a><a class="r" href="05-test-suites-and-cases.html"><small>Next →</small>Suites &amp; test cases</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

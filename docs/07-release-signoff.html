@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release sign-off · Damilola Najeem</title><meta name="description" content="The go / no-go report for a release, backed by evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link on" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 07 of 10</div>
+<h1>Release Sign-off Report<br><span class="soft">Ereva December 2026 (staging)</span></h1>
+<p class="doc-blurb">The go / no-go report for a release, backed by evidence.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/07-release-signoff.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#summary">Summary</a><a href="#execution">Execution</a><a href="#open-defects">Open defects</a><a href="#conditions-for-go">Conditions for GO</a><a href="#not-tested-and-why">Not tested (and why)</a><a href="#sign-off">Sign-off</a></div></details>
+<article class="prose"><div class="tbl"><table class="meta">
+<tbody>
+<tr>
+<td>Prepared by</td>
+<td>Damilola Najeem, QA Lead</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>12 December 2026</td>
+</tr>
+<tr>
+<td>Build</td>
+<td><code>staging</code> branch, API health OK</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td><strong>GO, with conditions</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="summary">Summary</h2>
+<p>All High-risk requirements pass. Oversell protection, single-use admission and role boundaries hold under automated attack. Two open defects in Ereva are below the release bar (S3 accessibility, S4 hardening) and have owners and dates.</p>
+<h2 id="execution">Execution</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Run</th>
+<th>Passed</th>
+<th>Failed</th>
+<th>Known defect (xfail)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API (pytest)</td>
+<td>52</td>
+<td>51</td>
+<td>0</td>
+<td>1 (DEF-003)</td>
+</tr>
+<tr>
+<td>API (Postman/Newman)</td>
+<td>24 requests / 31 assertions</td>
+<td>31</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>UI (Playwright, Chromium)</td>
+<td>32</td>
+<td>28</td>
+<td>0</td>
+<td>4 (DEF-001, one per page)</td>
+</tr>
+<tr>
+<td>Requirements traced</td>
+<td>20</td>
+<td>20</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-defects">Open defects</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sev</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEF-001</td>
+<td>S3</td>
+<td>Release; fix contrast tokens next sprint (owner: Frontend)</td>
+</tr>
+<tr>
+<td>DEF-003</td>
+<td>S4</td>
+<td>Release; reorder guards in API hardening ticket</td>
+</tr>
+<tr>
+<td>OBS-01</td>
+<td>—</td>
+<td>Product to decide whether sign-out should be per-device</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conditions-for-go">Conditions for GO</h2>
+<ol>
+<li>DEF-001 fixed by the next release; a11y job becomes blocking once fixed.</li>
+<li>Exploratory race test (EX-01) repeated on production-like data before paid tickets launch.</li>
+<li>Paid checkout remains disabled on production until Paystack/Stripe test plans pass.</li>
+</ol>
+<h2 id="not-tested-and-why">Not tested (and why)</h2>
+<p>Paid checkout and installments (no payout account on staging), poster generator, admin console, load testing (free-tier staging).</p>
+<h2 id="sign-off">Sign-off</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QA Lead</td>
+<td>Damilola Najeem</td>
+<td><span class="badge ok">GO with conditions</span></td>
+</tr>
+<tr>
+<td>Engineering Lead</td>
+<td>—</td>
+<td><span class="badge warn">Pending</span></td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td>—</td>
+<td><span class="badge warn">Pending</span></td>
+</tr>
+</tbody>
+</table></div></article><nav class="pn"><a href="06-bug-reports-and-triage.html"><small>← Previous</small>Bug reports &amp; triage</a><a class="r" href="08-qa-metrics.html"><small>Next →</small>QA metrics</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

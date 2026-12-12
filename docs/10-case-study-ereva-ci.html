@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: product CI · Damilola Najeem</title><meta name="description" content="How these suites plug into a real product&#x27;s pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link on" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 10 of 10</div>
+<h1>Case Study<br><span class="soft">Ereva&#x27;s Product CI Pipeline</span></h1>
+<p class="doc-blurb">How these suites plug into a real product&#x27;s pipeline.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/10-case-study-ereva-ci.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#the-problem">The problem</a><a href="#what-the-pipeline-does">What the pipeline does</a><a href="#how-the-black-box-suites-in-this-portfolio-fit-on-top">How the black-box suites in this portfolio fit on top</a><a href="#outcomes">Outcomes</a></div></details>
+<article class="prose"><p><strong>Context:</strong> Ereva is my own ticketing and commerce product (NestJS API, three Next.js apps, Supabase). The product repository is private; this page explains the pipeline design without exposing code.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Money and tickets mean the costly bugs live where code meets the database: migrations, row locks, role checks and sessions. Unit tests alone miss them.</p>
+<h2 id="what-the-pipeline-does">What the pipeline does</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What runs</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Checks</td>
+<td>Type-check all 4 apps, API unit tests, production builds</td>
+<td>Fast feedback (&lt; 5 min)</td>
+</tr>
+<tr>
+<td>2. System</td>
+<td>Start a <strong>fresh local Supabase</strong>, apply <strong>every migration from an empty database</strong>, seed test accounts, boot the API</td>
+<td>Proves migrations work from zero, every time</td>
+</tr>
+<tr>
+<td>3. Integration</td>
+<td>API integration tests against the real database</td>
+<td>Catches SQL, locking and transaction bugs</td>
+</tr>
+<tr>
+<td>4. Security</td>
+<td>Dedicated security suite run as its own CI step</td>
+<td>Access control is tested on every PR</td>
+</tr>
+<tr>
+<td>5. Sessions</td>
+<td>Session expiry and idle-timeout tests</td>
+<td>24h max / 2h idle rules can't silently break</td>
+</tr>
+<tr>
+<td>On failure</td>
+<td>Last 200 lines of the API log printed</td>
+<td>Debug without re-running</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>staging</code> and <code>main</code> are protected branches that only accept merges passing this pipeline. Concurrency groups cancel outdated runs to save minutes.</p>
+<h2 id="how-the-black-box-suites-in-this-portfolio-fit-on-top">How the black-box suites in this portfolio fit on top</h2>
+<p>Product CI proves the code is correct in isolation; the portfolio suites (API, Playwright) prove the <strong>deployed</strong> staging environment behaves correctly from the outside: real auth provider, real hosting, cold starts and all.</p>
+<h2 id="outcomes">Outcomes</h2>
+<ul>
+<li>Migrations can't drift: every run rebuilds the schema from scratch.</li>
+<li>Security and session rules are regression-tested on every change.</li>
+<li>QA time moves from re-checking basics to exploratory testing of high-risk areas.</li>
+</ul></article><nav class="pn"><a href="09-quality-gates-and-roadmap.html"><small>← Previous</small>Quality gates &amp; roadmap</a><a class="r" href="../reports/"><small>Next →</small>Test reports</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suites &amp; test cases · Damilola Najeem</title><meta name="description" content="How the suites are organised, with representative test cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link on" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 05 of 10</div>
+<h1>Test Suites and Test Cases<br><span class="soft">Ereva</span></h1>
+<p class="doc-blurb">How the suites are organised, with representative test cases.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/05-test-suites-and-cases.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#suites">Suites</a><a href="#sample-test-cases-full-set-is-automated-these-show-the-written-format">Sample test cases (full set is automated; these show the written format)</a><a href="#exploratory-charters">Exploratory charters</a></div></details>
+<article class="prose"><h2 id="suites">Suites</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Purpose</th>
+<th>Where it runs</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smoke</td>
+<td>Is the build worth testing? Critical paths only</td>
+<td>Every PR (≤10 min)</td>
+<td>12 API + 7 UI</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Auth and role boundaries</td>
+<td>Every PR</td>
+<td>12 API</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Full functional coverage</td>
+<td>Merge to main, nightly</td>
+<td>52 API + 32 UI</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Response shapes vs JSON Schema</td>
+<td>Every PR</td>
+<td>5 schemas</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>axe-core WCAG 2.2 AA</td>
+<td>Nightly</td>
+<td>4 pages</td>
+</tr>
+<tr>
+<td>Cross-browser</td>
+<td>Chromium, Firefox, WebKit</td>
+<td>Nightly</td>
+<td>32 UI × 3</td>
+</tr>
+<tr>
+<td>Exploratory</td>
+<td>Session-based charters</td>
+<td>Each release</td>
+<td>4 charters</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sample-test-cases-full-set-is-automated-these-show-the-written-format">Sample test cases (full set is automated; these show the written format)</h2>
+<h3 id="tc-chk-001-signed-in-customer-books-a-free-ticket">TC-CHK-001 — Signed-in customer books a free ticket</h3>
+<div class="tbl"><table class="meta">
+<tbody>
+<tr>
+<td>Requirement</td>
+<td>RQ-05, RQ-10</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>P1 · Smoke</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Published event with a free tier and ≥1 seat; customer signed in</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>1. Open the event page. 2. Confirm name and email are prefilled. 3. Enter phone. 4. Click <strong>Book for free</strong>. 5. Open <strong>My account → Tickets</strong>.</td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>Confirmation panel "You're in!" with reference <code>ERV-XXXXXXXX</code>; seats remaining drop by 1; the ticket shows in the account with a QR code</td>
+</tr>
+<tr>
+<td>Automated</td>
+<td><code>ereva-playwright-tests/tests/test_booking.py::test_signed_in_booking_lands_in_account</code>, <code>ereva-api-tests/tests/test_checkout_and_inventory.py::test_signed_in_customer_gets_ticket_for_free_event</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tc-chk-004-oversell-is-refused">TC-CHK-004 — Oversell is refused</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement</td>
+<td>RQ-07</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>P1 · Regression</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Event with 2 seats</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>1. Request 3 tickets via checkout. 2. Book 2 tickets. 3. Request 1 more.</td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>Step 1: 409 "Only 2 left for this ticket type". Step 2: 201. Step 3: 409; event shows sold out</td>
+</tr>
+<tr>
+<td>Automated</td>
+<td><code>test_cannot_buy_more_seats_than_remain</code>, <code>test_sold_out_event_rejects_further_orders</code>, UI <code>test_sold_out_event_cannot_be_booked</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tc-adm-002-a-ticket-cannot-be-scanned-twice">TC-ADM-002 — A ticket cannot be scanned twice</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement</td>
+<td>RQ-11</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>P1 · Smoke</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Issued ticket; organizer member of the event's organization</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>1. Validate the QR payload. 2. Validate it again.</td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>1: <code>result=admitted</code>. 2: <code>valid=false</code>, <code>result=already_used</code>, original check-in time returned</td>
+</tr>
+<tr>
+<td>Automated</td>
+<td><code>tests/test_admission.py::test_ticket_cannot_be_used_twice</code>; Postman "04 Door check-in"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tc-sec-003-customer-cannot-act-inside-an-organizer-workspace">TC-SEC-003 — Customer cannot act inside an organizer workspace</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement</td>
+<td>RQ-14</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>P1 · Security</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Using a customer token, send <code>GET</code> and <code>POST /workspace/events</code> with another organization's <code>x-organization-id</code></td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>403 "You are not a member of this organization." for both, before any body validation</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>GET 403 ✔; POST with empty body returns <strong>400</strong> with field rules → <strong>DEF-003</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tc-chk-008-buyer-details-validation-boundary-values">TC-CHK-008 — Buyer details validation (boundary values)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quantity</td>
+<td>0, −1, 51</td>
+<td>400</td>
+</tr>
+<tr>
+<td>quantity</td>
+<td>1, 50</td>
+<td>accepted (subject to seats)</td>
+</tr>
+<tr>
+<td>name</td>
+<td>"A" (1 char)</td>
+<td>400</td>
+</tr>
+<tr>
+<td>email</td>
+<td><code>not-an-email</code></td>
+<td>400</td>
+</tr>
+<tr>
+<td>phone</td>
+<td><code>123</code></td>
+<td>400 "Enter a valid phone number."</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="exploratory-charters">Exploratory charters</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Charter</th>
+<th>Time-box</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EX-01</td>
+<td>Explore the last seat with two browsers booking at once, to find oversell or double-issue</td>
+<td>45 min</td>
+<td>Inventory held; second buyer gets "Only 0 left"</td>
+</tr>
+<tr>
+<td>EX-02</td>
+<td>Explore guest booking then sign-up with the same email, to check ticket merge</td>
+<td>30 min</td>
+<td>Tickets attach after email confirmation</td>
+</tr>
+<tr>
+<td>EX-03</td>
+<td>Explore keyboard-only booking, to find focus traps and unlabeled controls</td>
+<td>30 min</td>
+<td>Feeds DEF-001 review</td>
+</tr>
+<tr>
+<td>EX-04</td>
+<td>Explore session behaviour across two devices, to understand sign-out scope</td>
+<td>20 min</td>
+<td>Sign-out ends sessions everywhere (observation OBS-01)</td>
+</tr>
+</tbody>
+</table></div></article><nav class="pn"><a href="04-traceability-matrix.html"><small>← Previous</small>Traceability matrix</a><a class="r" href="06-bug-reports-and-triage.html"><small>Next →</small>Bug reports &amp; triage</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>

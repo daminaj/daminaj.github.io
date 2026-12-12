@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA metrics · Damilola Najeem</title><meta name="description" content="The numbers a QA lead tracks, and what they say right now.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="docs-body">
+<header class="top"><div class="wrap nav"><a class="logo" href="../"><span class="logo-mark">D</span><span class="logo-text">Damilola</span></a>
+<nav class="links"><a href="../#work">Projects</a><a href="../docs/" class="cur">Docs</a><a href="../reports/">Test reports</a><a href="../#experience">Experience</a></nav>
+<a class="btn btn-dark btn-sm" href="../#contact">Hire me</a></div></header>
+<div class="wrap docs-layout">
+<aside class="side"><div class="side-title">QA leadership kit</div><nav><a class="side-link" href="01-test-strategy.html"><span>01</span>Test strategy</a><a class="side-link" href="02-test-plan.html"><span>02</span>Test plan</a><a class="side-link" href="03-risk-based-testing.html"><span>03</span>Risk-based testing</a><a class="side-link" href="04-traceability-matrix.html"><span>04</span>Traceability matrix</a><a class="side-link" href="05-test-suites-and-cases.html"><span>05</span>Suites &amp; test cases</a><a class="side-link" href="06-bug-reports-and-triage.html"><span>06</span>Bug reports &amp; triage</a><a class="side-link" href="07-release-signoff.html"><span>07</span>Release sign-off</a><a class="side-link on" href="08-qa-metrics.html"><span>08</span>QA metrics</a><a class="side-link" href="09-quality-gates-and-roadmap.html"><span>09</span>Quality gates &amp; roadmap</a><a class="side-link" href="10-case-study-ereva-ci.html"><span>10</span>Case study: product CI</a></nav></aside>
+<main class="doc-main"><div class="doc-head"><div class="kicker">Document 08 of 10</div>
+<h1>QA Metrics Dashboard</h1>
+<p class="doc-blurb">The numbers a QA lead tracks, and what they say right now.</p>
+<div class="doc-actions"><a class="pill light" href="https://github.com/daminaj/qa-leadership/blob/main/docs/08-qa-metrics.md">View markdown source ↗</a><button class="pill light" onclick="window.print()">Print / save PDF</button></div></div>
+<details class="toc" open><summary>On this page</summary><div><a href="#current-snapshot-12-dec-2026-staging">Current snapshot (12 Dec 2026, staging)</a><a href="#lessons-visible-in-the-numbers">Lessons visible in the numbers</a><a href="#how-it-is-collected">How it is collected</a></div></details>
+<article class="prose"><p>Metrics are only useful if they change a decision. Each one below has a target and the action it triggers.</p>
+<h2 id="current-snapshot-12-dec-2026-staging">Current snapshot (12 Dec 2026, staging)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Value</th>
+<th>Target</th>
+<th>Action if off-target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement coverage</td>
+<td>High-risk requirements with ≥1 automated test</td>
+<td>8/8 (100%)</td>
+<td>100%</td>
+<td>Block release</td>
+</tr>
+<tr>
+<td>Automated pass rate</td>
+<td>Passed ÷ executed (excluding known defects)</td>
+<td>100% (110/110 Ereva checks)</td>
+<td>≥ 98%</td>
+<td>Triage within 24h</td>
+</tr>
+<tr>
+<td>Known-defect tests</td>
+<td>Open defects reproduced in automation</td>
+<td>6 of 6</td>
+<td>100%</td>
+<td>Write the test before closing triage</td>
+</tr>
+<tr>
+<td>Flaky-test rate</td>
+<td>Tests passing only on retry ÷ total, 14-day window</td>
+<td>0% after fix (was 3%: shared-session test)</td>
+<td>&lt; 2%</td>
+<td>Quarantine + ticket within 2 days</td>
+</tr>
+<tr>
+<td>PR gate duration</td>
+<td>Wall time of smoke + security</td>
+<td>~1 min API, ~1.5 min UI</td>
+<td>&lt; 10 min</td>
+<td>Move slow checks to nightly</td>
+</tr>
+<tr>
+<td>Defect leakage</td>
+<td>Defects found after release ÷ all defects</td>
+<td>n/a (pre-release)</td>
+<td>&lt; 10%</td>
+<td>Root-cause review</td>
+</tr>
+<tr>
+<td>Defect density</td>
+<td>Open defects per product area</td>
+<td>Auth 2, A11y 2, Validation 2</td>
+<td>Trend down</td>
+<td>Target the top area in the next sprint</td>
+</tr>
+<tr>
+<td>Mean time to detect</td>
+<td>Commit → failing test notification</td>
+<td>&lt; 15 min (PR gate)</td>
+<td>&lt; 30 min</td>
+<td>Tighten triggers</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lessons-visible-in-the-numbers">Lessons visible in the numbers</h2>
+<ul>
+<li><strong>Flakiness came from test design, not the app.</strong> Supabase sign-out is global, so parallel UI workers signing out killed each other's sessions. Grouping session tests (<code>--dist loadgroup</code>) took the flaky rate to 0 without retries hiding it.</li>
+<li><strong>Accessibility debt is the largest open category.</strong> Two of the six defects are WCAG failures, which argues for making the axe job blocking once DEF-001 is fixed.</li>
+</ul>
+<h2 id="how-it-is-collected">How it is collected</h2>
+<ul>
+<li>JUnit XML from every job → GitHub Actions test summary and Jenkins <code>junit</code> trend graphs.</li>
+<li>Allure history for pass-rate and duration trends; retries are reported, not hidden.</li>
+<li>Defect counts from the defect log (06) by severity and area.</li>
+</ul></article><nav class="pn"><a href="07-release-signoff.html"><small>← Previous</small>Release sign-off</a><a class="r" href="09-quality-gates-and-roadmap.html"><small>Next →</small>Quality gates &amp; roadmap</a></nav></main></div>
+<footer class="wrap foot"><span>© 2026 Damilola Najeem</span><a href="https://github.com/daminaj/qa-leadership">Source on GitHub ↗</a></footer>
+</body></html>
